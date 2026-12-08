@@ -63,9 +63,6 @@ export function CatalogSection({
             Collections to Buy &amp;{" "}
             <span className="italic text-garnet">Rent in Wardha</span>
           </h2>
-          <p className="mt-2 max-w-2xl text-sm text-taupe sm:text-base">
-            Filter by category or rental availability. Selected bridal and festive sets can be rented for 3 days; everyday, oxidised, and anti-tarnish designs are buy-only.
-          </p>
         </div>
 
         {/* Availability Filter */}

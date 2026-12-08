@@ -61,7 +61,7 @@ export function RentalSection() {
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ivory/75 sm:text-base">
             Not every piece is meant to sit in a locker after one wedding. At{" "}
             <strong className="text-ivory">{STORE_INFO.name}</strong>, selected bridal Kundan sets,
-            Peshwai Thushi ensembles, AD chokers, and temple harams are available on rent—while daily wear, oxidised, and single earrings remain buy-only.
+            AD chokers, and High-range neckpieces are available on rent; while daily wear jewellery remains buy-only.
           </p>
 
           <div className="mt-8 space-y-5">

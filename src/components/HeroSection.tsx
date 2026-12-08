@@ -28,11 +28,6 @@ export function HeroSection({ onAddFeatured }: HeroSectionProps) {
           transition={{ duration: 0.55 }}
           className="lg:col-span-7"
         >
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/35 bg-sand/90 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-espresso">
-            <MapPin className="h-3.5 w-3.5 text-garnet" />
-            <span>{STORE_INFO.area}, {STORE_INFO.city} · Walk-in & Rental Studio</span>
-          </div>
-
           <h1 className="font-serif text-4xl leading-[1.08] font-semibold tracking-tight text-espresso sm:text-5xl lg:text-6xl">
             Designer Imitation &amp;{" "}
             <span className="italic text-garnet">Bridal Jewellery</span>{" "}
@@ -71,21 +66,21 @@ export function HeroSection({ onAddFeatured }: HeroSectionProps) {
               <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-espresso">Rent &amp; Buy Options</p>
-                <p className="text-xs text-taupe">Select bridal &amp; heavy sets available on 3-day rent</p>
+                <p className="text-xs text-taupe">Select bridal &amp; heavy sets available on for rent</p>
               </div>
             </div>
             <div className="flex items-start gap-2.5">
               <Tag className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-espresso">Outfit Colour Match</p>
-                <p className="text-xs text-taupe">Bring your saree or lehenga in-store to pair</p>
+                <p className="text-xs text-taupe">Bring your outfit in-store to pair</p>
               </div>
             </div>
             <div className="flex items-start gap-2.5">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-espresso">Skin-Friendly Finish</p>
-                <p className="text-xs text-taupe">Anti-tarnish daily wear &amp; sanitized rentals</p>
+                <p className="text-xs text-taupe">Anti-tarnish daily wear</p>
               </div>
             </div>
           </div>
@@ -139,7 +134,7 @@ export function HeroSection({ onAddFeatured }: HeroSectionProps) {
                         : "text-taupe hover:text-espresso"
                     }`}
                   >
-                    Rent for 3 Days
+                    Rent for 24 hours
                   </button>
                   <button
                     type="button"
