@@ -33,8 +33,14 @@ export interface JewelleryItem {
   badge?: string;
   featured?: boolean;
   artwork: ArtworkVariant;
-  /** Optional real shop photo under /public/images/ (e.g. "/images/bridal-1.jpg") */
+  /** Optional single shop photo under /public/images/ (e.g. "/images/bridal-1.jpg") */
   image?: string;
+    /** Optional multiple photos for a set (e.g. ["/images/set-1.jpg", "/images/set-2.jpg"]) */
+  images?: string[];
+}
+
+export function getItemImages(item: Pick<JewelleryItem, "image" | "images">): string[] {
+    return Array.from(new Set([...(item.images ?? []), ...(item.image ? [item.image] : [])].filter(Boolean)));
 }
 
 export const CATEGORIES: JewelleryCategory[] = [
@@ -70,7 +76,12 @@ export const CATALOG_ITEMS: JewelleryItem[] = [
     badge: "Most Booked for Rent",
     featured: true,
     artwork: "bridal-kundan",
-    image: "/image/bridal-set1.jpeg",
+    images: [
+      "/images/bridal-set1.jpg",
+      "/images/bridal-kundan-earrings.jpg",
+      "/images/bridal-kundan-mathapatti.jpg",
+      "/images/bridal-kundan-nath.jpg",
+    ],
   },
   {
     id: "maharashtrian-shahi-set",
