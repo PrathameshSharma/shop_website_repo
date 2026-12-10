@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, CalendarCheck, ShieldCheck, Sparkles, Tag } from "lucide-react";
-import { CATALOG_ITEMS } from "@/data/catalog";
+import { CATALOG_ITEMS, getItemImages } from "@/data/catalog";
 import { STORE_INFO } from "@/data/store";
 import { JewelleryArt } from "@/components/JewelleryArt";
 import type { PurchaseIntent } from "@/types/shortlist";
@@ -97,15 +97,16 @@ export function HeroSection({ onAddFeatured }: HeroSectionProps) {
             <div className="relative overflow-hidden rounded-2xl">
               <JewelleryArt
                 variant={spotlight.artwork}
-                image={spotlight.image}
+                images={getItemImages(spotlight)}
                 alt={spotlight.name}
+                showGalleryControls
                 className="aspect-[4/3] w-full"
               />
-              <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-espresso/85 px-3 py-1 text-[11px] font-semibold text-ivory backdrop-blur-sm">
+              <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-espresso/85 px-3 py-1 text-[11px] font-semibold text-ivory backdrop-blur-sm">
                 <Sparkles className="h-3 w-3 text-gold-light" />
                 Bridal Spotlight · {spotlight.code}
               </div>
-              <div className="absolute right-3 bottom-3 rounded-full bg-emerald-deep px-3 py-1 text-[11px] font-semibold text-ivory shadow-sm">
+              <div className="pointer-events-none absolute top-3 right-3 rounded-full bg-emerald-deep px-3 py-1 text-[11px] font-semibold text-ivory shadow-sm">
                 Rent &amp; Buy Available
               </div>
             </div>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { MessageCircle, ShoppingBag, Trash2, X } from "lucide-react";
+import { getItemImages } from "@/data/catalog";
 import { STORE_INFO, buildWhatsAppUrl } from "@/data/store";
 import type { PurchaseIntent, ShortlistEntry } from "@/types/shortlist";
 import { JewelleryArt } from "@/components/JewelleryArt";
@@ -117,7 +118,7 @@ export function ShortlistDrawer({
                     >
                       <JewelleryArt
                         variant={item.artwork}
-                        image={item.image}
+                        images={getItemImages(item)}
                         alt={item.name}
                         className="h-20 w-20 shrink-0 rounded-xl"
                       />

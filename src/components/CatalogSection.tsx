@@ -6,6 +6,7 @@ import { Check, Eye, Plus, Search, Sparkles } from "lucide-react";
 import {
   CATALOG_ITEMS,
   CATEGORIES,
+  getItemImages,
   type JewelleryCategory,
   type JewelleryItem,
 } from "@/data/catalog";
@@ -173,18 +174,18 @@ export function CatalogSection({
                 >
                   {/* Visual */}
                   <div className="relative p-3 pb-0">
-                    <button
-                      type="button"
+                    <div
                       onClick={() => onSelectItem(item)}
-                      className="block w-full text-left"
+                      className="block w-full cursor-pointer text-left"
                     >
                       <JewelleryArt
                         variant={item.artwork}
-                        image={item.image}
+                        images={getItemImages(item)}
                         alt={item.name}
+                        showGalleryControls
                         className="aspect-[4/3] w-full rounded-2xl"
                       />
-                    </button>
+                    </div>
 
                     {/* Badges */}
                     <div className="pointer-events-none absolute top-5 left-5 right-5 flex items-start justify-between gap-2">

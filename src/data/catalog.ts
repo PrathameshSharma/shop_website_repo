@@ -33,8 +33,16 @@ export interface JewelleryItem {
   badge?: string;
   featured?: boolean;
   artwork: ArtworkVariant;
-  /** Optional real shop photo under /public/images/ (e.g. "/images/bridal-1.jpg") */
+  /** Optional single real shop photo under /public/images/ (e.g. "/images/bridal-1.jpg") */
   image?: string;
+  /** Optional multiple photos for a set (e.g. ["/images/set-1.jpg", "/images/set-2.jpg"]) */
+  images?: string[];
+}
+
+export function getItemImages(item: Pick<JewelleryItem, "image" | "images">): string[] {
+  return Array.from(
+    new Set([...(item.images ?? []), ...(item.image ? [item.image] : [])].filter(Boolean))
+  );
 }
 
 export const CATEGORIES: JewelleryCategory[] = [
@@ -49,26 +57,24 @@ export const CATEGORIES: JewelleryCategory[] = [
 export const CATALOG_ITEMS: JewelleryItem[] = [
   {
     id: "royal-rajwadi-bridal",
-    code: "PGS-BR01",
-    name: "Rajwadi Kundan & Pearl Bridal Set",
+    code: "444803",
+    name: "Rajwadi Kundan Set",
     category: "Bridal Sets",
-    finish: "22K Gold-Tone Matte Polish · Hydro Kundan",
+    finish: "Kundan",
     occasion: "Wedding & Pheras",
     description:
       "Regal layered bridal ensemble crafted with hand-strung pearl drops, ruby-green meena accents, and cushioned velvet backing for all-day wedding comfort.",
     includes: [
       "Bridal Choker",
-      "Long Rani Haar",
-      "Chandbali Earrings",
-      "Maang Tikka",
-      "Passa / Sheeshphool",
-      "Matching Haathphool",
+      "Nath / Nose Ring",
+      "Earrings / Jhumkas",
+      "Maang Tikka / Matha Patti",
     ],
-    buyPrice: 4850,
+    buyPrice: 4900,
     rentable: true,
-    rentPrice: 1200,
+    rentPrice: 1300,
     rentDuration: "3 days",
-    depositNote: "₹2,000 refundable deposit",
+    depositNote: "₹3,600 refundable deposit",
     badge: "Most Booked for Rent",
     featured: true,
     artwork: "bridal-kundan",
@@ -76,7 +82,7 @@ export const CATALOG_ITEMS: JewelleryItem[] = [
   },
   {
     id: "maharashtrian-shahi-set",
-    code: "PGS-BR02",
+    code: "444804",
     name: "Shahi Peshwai Thushi & Kolhapuri Saaj Set",
     category: "Bridal Sets",
     finish: "Traditional Geru Gold Polish · Moti Pearls",

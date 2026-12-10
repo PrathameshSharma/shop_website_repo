@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, MessageCircle, ShieldAlert, Sparkles, X } from "lucide-react";
-import type { JewelleryItem } from "@/data/catalog";
+import { getItemImages, type JewelleryItem } from "@/data/catalog";
 import { STORE_INFO, buildWhatsAppUrl } from "@/data/store";
 import { JewelleryArt } from "@/components/JewelleryArt";
 import type { PurchaseIntent } from "@/types/shortlist";
@@ -44,9 +44,12 @@ export function ProductModal({ item, onClose, onAddToShortlist }: ProductModalPr
           <div className="grid md:grid-cols-2">
             <div className="p-4 sm:p-5">
               <JewelleryArt
+                key={item.id}
                 variant={item.artwork}
-                image={item.image}
+                images={getItemImages(item)}
                 alt={item.name}
+                showGalleryControls
+                showThumbnails
                 className="aspect-square w-full rounded-2xl"
               />
             </div>

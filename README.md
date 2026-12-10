@@ -11,7 +11,7 @@ Modern storefront web application for **Paresh General Store** (**Kapada Line, W
 ## Quick Customization
 1. **Phone, WhatsApp, Hours & Address:** Edit `src/data/store.ts` (`phoneDisplay`, `phoneHref`, `whatsappNumber`, `hours`).
 2. **Products, Prices & Rental Eligibility:** Edit `src/data/catalog.ts`. Set `rentable: true` with `rentPrice` & `rentDuration` for pieces offered on rent, or `rentable: false` for buy-only items.
-3. **Real Product Photos:** Drop your photos into `public/images/` and set `image: "/images/your-photo.jpg"` on any item in `src/data/catalog.ts`.
+3. **Real Product Photos (Single or Multiple per Set):** Drop your photos into `public/images/` and set `image: "/images/your-photo.jpg"` or `images: ["/images/set-1.jpg", "/images/set-2.jpg"]` on any item in `src/data/catalog.ts` for a swipeable/scrollable gallery.
 
 ## Running Locally
 ```powershell

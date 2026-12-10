@@ -1,10 +1,17 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Images } from "lucide-react";
 import type { ArtworkVariant } from "@/data/catalog";
 
 interface JewelleryArtProps {
   variant: ArtworkVariant;
   image?: string;
+  images?: string[];
   alt: string;
   className?: string;
+  showGalleryControls?: boolean;
+  showThumbnails?: boolean;
 }
 
 const BACKGROUNDS: Record<ArtworkVariant, string> = {
@@ -26,16 +33,144 @@ const BACKGROUNDS: Record<ArtworkVariant, string> = {
     "bg-[radial-gradient(circle_at_35%_25%,#3a1d22_0%,#251115_65%,#170a0d_100%)]",
 };
 
-export function JewelleryArt({ variant, image, alt, className = "" }: JewelleryArtProps) {
-  if (image) {
+export function JewelleryArt({
+  variant,
+  image,
+  images,
+  alt,
+  className = "",
+  showGalleryControls = false,
+  showThumbnails = false,
+}: JewelleryArtProps) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const mediaList = Array.from(
+    new Set([...(images ?? []), ...(image ? [image] : [])].filter(Boolean))
+  );
+
+  const scrollToIndex = (index: number) => {
+    const el = scrollRef.current;
+    if (!el || mediaList.length === 0) return;
+    const bounded = Math.max(0, Math.min(index, mediaList.length - 1));
+    el.scrollTo({ left: bounded * el.clientWidth, behavior: "smooth" });
+    setActiveIndex(bounded);
+  };
+
+  const handleScroll = () => {
+    const el = scrollRef.current;
+    if (!el || el.clientWidth === 0) return;
+    const nextIndex = Math.round(el.scrollLeft / el.clientWidth);
+    if (nextIndex !== activeIndex) {
+      setActiveIndex(nextIndex);
+    }
+  };
+
+  if (mediaList.length > 0) {
+    const hasMultiple = mediaList.length > 1;
+
     return (
-      <div className={`relative overflow-hidden bg-sand ${className}`}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={image}
-          alt={alt}
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-        />
+      <div className="flex flex-col gap-2.5">
+        <div className={`group/gallery relative overflow-hidden bg-sand ${className}`}>
+          {/* Horizontal swipe / scroll-snap track */}
+          <div
+            ref={scrollRef}
+            onScroll={handleScroll}
+            className="flex h-full w-full snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {mediaList.map((src, idx) => (
+              <div key={`${src}-${idx}`} className="h-full w-full shrink-0 snap-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={src}
+                  alt={`${alt} — photo ${idx + 1} of ${mediaList.length}`}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  loading={idx === 0 ? "eager" : "lazy"}
+                />
+              </div>
+            ))}
+          </div>
+
+          {hasMultiple && showGalleryControls && (
+            <>
+              {/* Prev / Next arrows */}
+              <button
+                type="button"
+                aria-label="Previous photo"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  scrollToIndex(activeIndex === 0 ? mediaList.length - 1 : activeIndex - 1);
+                }}
+                className="absolute top-1/2 left-2.5 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-espresso/75 text-ivory opacity-90 shadow-sm backdrop-blur-xs transition hover:bg-espresso sm:opacity-0 sm:group-hover/gallery:opacity-100"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+
+              <button
+                type="button"
+                aria-label="Next photo"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  scrollToIndex(activeIndex === mediaList.length - 1 ? 0 : activeIndex + 1);
+                }}
+                className="absolute top-1/2 right-2.5 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-espresso/75 text-ivory opacity-90 shadow-sm backdrop-blur-xs transition hover:bg-espresso sm:opacity-0 sm:group-hover/gallery:opacity-100"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+
+              {/* Photo counter & dots */}
+              <div className="pointer-events-none absolute right-2.5 bottom-2.5 flex items-center gap-1 rounded-full bg-espresso/75 px-2.5 py-1 text-[10px] font-semibold text-ivory backdrop-blur-xs">
+                <Images className="h-3 w-3 text-gold-light" />
+                <span>
+                  {activeIndex + 1} / {mediaList.length}
+                </span>
+              </div>
+
+              <div className="absolute bottom-2.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-espresso/45 px-2 py-1 backdrop-blur-xs">
+                {mediaList.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    aria-label={`View photo ${idx + 1}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      scrollToIndex(idx);
+                    }}
+                    className={`h-1.5 rounded-full transition-all ${
+                      idx === activeIndex ? "w-4 bg-ivory" : "w-1.5 bg-ivory/55 hover:bg-ivory/80"
+                    }`}
+                  />
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+
+        {/* Scrollable Thumbnail Strip (used inside Details Modal) */}
+        {hasMultiple && showThumbnails && (
+          <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:thin]">
+            {mediaList.map((src, idx) => (
+              <button
+                key={`thumb-${src}-${idx}`}
+                type="button"
+                onClick={() => scrollToIndex(idx)}
+                aria-label={`Select photo ${idx + 1}`}
+                className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 transition ${
+                  idx === activeIndex
+                    ? "border-garnet ring-2 ring-garnet/20"
+                    : "border-transparent opacity-70 hover:opacity-100"
+                }`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={src}
+                  alt={`${alt} thumbnail ${idx + 1}`}
+                  className="h-full w-full object-cover"
+                />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     );
   }
