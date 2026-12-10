@@ -33,16 +33,8 @@ export interface JewelleryItem {
   badge?: string;
   featured?: boolean;
   artwork: ArtworkVariant;
-  /** Optional single real shop photo under /public/images/ (e.g. "/images/bridal-1.jpg") */
+  /** Optional real shop photo under /public/images/ (e.g. "/images/bridal-1.jpg") */
   image?: string;
-  /** Optional multiple photos for a set (e.g. ["/images/set-1.jpg", "/images/set-2.jpg"]) */
-  images?: string[];
-}
-
-export function getItemImages(item: Pick<JewelleryItem, "image" | "images">): string[] {
-  return Array.from(
-    new Set([...(item.images ?? []), ...(item.image ? [item.image] : [])].filter(Boolean))
-  );
 }
 
 export const CATEGORIES: JewelleryCategory[] = [
@@ -63,7 +55,7 @@ export const CATALOG_ITEMS: JewelleryItem[] = [
     finish: "Kundan",
     occasion: "Wedding & Pheras",
     description:
-      "Regal layered bridal ensemble crafted with hand-strung pearl drops, ruby-green meena accents, and cushioned velvet backing for all-day wedding comfort.",
+      "Bridal White Kundan set with choker, nathni, earrings, and maang tikka for a royal wedding look.",
     includes: [
       "Bridal Choker",
       "Nath / Nose Ring",
@@ -78,7 +70,12 @@ export const CATALOG_ITEMS: JewelleryItem[] = [
     badge: "Most Booked for Rent",
     featured: true,
     artwork: "bridal-kundan",
-    image: "/image/bridal-set1.jpeg"
+    images: [
+      "/image/bridal-set1.jpeg",
+      "/image/bridal-kundan-earrings.jpeg",
+      "/image/bridal-kundan-mathapatti.jpeg",
+      "/image/bridal-kundan-nath.jpeg",
+    ]
   },
   {
     id: "maharashtrian-shahi-set",
