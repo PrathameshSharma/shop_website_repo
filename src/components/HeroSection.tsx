@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, CalendarCheck, MapPin, ShieldCheck, Sparkles, Tag } from "lucide-react";
+import { ArrowRight, CalendarCheck, ShieldCheck, Sparkles, Tag } from "lucide-react";
 import { CATALOG_ITEMS } from "@/data/catalog";
 import { STORE_INFO } from "@/data/store";
 import { JewelleryArt } from "@/components/JewelleryArt";
