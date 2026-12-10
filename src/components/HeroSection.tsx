@@ -153,7 +153,7 @@ export function HeroSection({ onAddFeatured }: HeroSectionProps) {
                   <div>
                     <p className="text-xs text-taupe">
                       {previewMode === "rent"
-                        ? `Rental (${spotlight.rentDuration})`
+                        ? `Rental Price`
                         : "Outright Purchase"}
                     </p>
                     <p className="font-serif text-2xl font-bold text-espresso">

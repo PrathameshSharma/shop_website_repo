@@ -9,12 +9,11 @@ export const STORE_INFO = {
   fullAddress: "Paresh General Store, Kapada Line, Wardha, Maharashtra 442001",
   landmark: "Heart of Kapada Line Market, Wardha",
   hours: [
-    { days: "Monday – Saturday", time: "10:30 AM – 9:00 PM" },
-    { days: "Sunday", time: "11:00 AM – 8:00 PM" },
+    { days: "Monday - Sunday", time: "10:30 AM – 9:00 PM" },
   ],
   // Update these with your active store phone number (include 91 country code for WhatsApp without +)
   phoneDisplay: "+918888133300",
-  phoneHref: "+917020725530",
+  phoneHref: "+918888133300",
   whatsappNumber: "918080038227",
   instagramHandle: "https://www.instagram.com/paresh_general_wardha?jplx=aGx3aTI5ZTQxM2Yw",
   googleMapsUrl:

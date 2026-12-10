@@ -72,6 +72,7 @@ export const CATALOG_ITEMS: JewelleryItem[] = [
     badge: "Most Booked for Rent",
     featured: true,
     artwork: "bridal-kundan",
+    image: "/image/bridal-set1.jpeg"
   },
   {
     id: "maharashtrian-shahi-set",
