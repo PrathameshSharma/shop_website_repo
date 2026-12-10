@@ -77,10 +77,10 @@ export const CATALOG_ITEMS: JewelleryItem[] = [
     featured: true,
     artwork: "bridal-kundan",
     images: [
-      "/images/bridal-set1.jpg",
-      "/images/bridal-kundan-earrings.jpg",
-      "/images/bridal-kundan-mathapatti.jpg",
-      "/images/bridal-kundan-nath.jpg",
+      "/image/bridal-set1.jpg",
+      "/image/bridal-kundan-earrings.jpg",
+      "/image/bridal-kundan-mathapatti.jpg",
+      "/image/bridal-kundan-nath.jpg",
     ],
   },
   {
