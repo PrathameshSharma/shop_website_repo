@@ -1,5 +1,5 @@
 export type JewelleryCategory =
-  | "Bridal Sets"
+  | "Bridal Set"
   | "Necklaces & Chokers"
   | "Earrings & Jhumkas"
   | "Bangles & Kada"
@@ -44,7 +44,7 @@ export function getItemImages(item: Pick<JewelleryItem, "image" | "images">): st
 }
 
 export const CATEGORIES: JewelleryCategory[] = [
-  "Bridal Sets",
+  "Bridal Set",
   "Necklaces & Chokers",
   "Earrings & Jhumkas",
   "Bangles & Kada",
@@ -57,7 +57,7 @@ export const CATALOG_ITEMS: JewelleryItem[] = [
     id: "royal-rajwadi-bridal",
     code: "444803",
     name: "Rajwadi Kundan Set",
-    category: "Bridal Sets",
+    category: "Bridal Set",
     finish: "Kundan",
     occasion: "Wedding & Pheras",
     description:
@@ -87,7 +87,7 @@ export const CATALOG_ITEMS: JewelleryItem[] = [
     id: "maharashtrian-shahi-set",
     code: "444804",
     name: "Shahi Peshwai Thushi & Kolhapuri Saaj Set",
-    category: "Bridal Sets",
+    category: "Bridal Set",
     finish: "Traditional Geru Gold Polish · Moti Pearls",
     occasion: "Maharashtrian Wedding & Haldi",
     description:

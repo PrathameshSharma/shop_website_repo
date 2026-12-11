@@ -37,7 +37,7 @@ export function HeroSection({ onAddFeatured }: HeroSectionProps) {
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-taupe sm:text-lg">
             Explore curated Kundan, American Diamond, Maharashtrian Thushi, Oxidised, and
             anti-tarnish everyday jewellery at <strong className="font-semibold text-espresso">{STORE_INFO.name}</strong>.{" "}
-            Buy fresh seasonal styles or <strong className="font-semibold text-espresso">rent select bridal &amp; festive sets</strong>{" "}
+            Buy seasonal styles or <strong className="font-semibold text-espresso">rent selected BRIDAL &amp; FESTIVE Sets</strong>{" "}
             matched directly to your wedding outfit.
           </p>
 
@@ -104,7 +104,7 @@ export function HeroSection({ onAddFeatured }: HeroSectionProps) {
               />
               <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-espresso/85 px-3 py-1 text-[11px] font-semibold text-ivory backdrop-blur-sm">
                 <Sparkles className="h-3 w-3 text-gold-light" />
-                Bridal Spotlight · {spotlight.code}
+                Bridal Spotlight
               </div>
               <div className="pointer-events-none absolute top-3 right-3 rounded-full bg-emerald-deep px-3 py-1 text-[11px] font-semibold text-ivory shadow-sm">
                 Rent &amp; Buy Available

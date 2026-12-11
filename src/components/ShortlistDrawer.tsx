@@ -46,7 +46,7 @@ export function ShortlistDrawer({
     });
 
     const msg = [
-      `Namaste ${STORE_INFO.name} (Kapada Line, Wardha)!`,
+      `Namaste ${STORE_INFO.name}`,
       customerName ? `Name: ${customerName}` : null,
       visitDate ? `Planned Visit / Event Date: ${visitDate}` : null,
       "",
@@ -81,7 +81,7 @@ export function ShortlistDrawer({
                     Your In-Store Try-On List
                   </h3>
                   <p className="text-xs text-taupe">
-                    Shortlist designs to buy or rent before visiting Kapada Line
+                    Shortlist designs to buy or rent before visiting our Shop in Wardha. Send your list on WhatsApp to check availability.
                   </p>
                 </div>
               </div>
@@ -126,7 +126,7 @@ export function ShortlistDrawer({
                         <div className="flex items-start justify-between gap-2">
                           <div>
                             <p className="text-[10px] font-bold tracking-wider text-gold uppercase">
-                              {item.code}
+                              BC: {item.code}
                             </p>
                             <p className="font-serif text-base leading-snug font-semibold text-espresso">
                               {item.name}
@@ -193,7 +193,7 @@ export function ShortlistDrawer({
                 <div className="grid grid-cols-2 gap-2.5">
                   <input
                     type="text"
-                    placeholder="Your Name (optional)"
+                    placeholder="Your Name (Mandatory)"
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     className="rounded-xl border border-espresso/15 bg-ivory px-3 py-2 text-xs text-espresso placeholder:text-taupe/70 focus:border-gold focus:outline-none"
