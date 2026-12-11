@@ -61,9 +61,9 @@ export const CATALOG_ITEMS: JewelleryItem[] = [
     finish: "Kundan",
     occasion: "Wedding & Pheras",
     description:
-      "Bridal White Kundan set with choker, nathni, earrings, and maang tikka for a royal wedding look.",
+      "Bridal White Kundan Set for a royal wedding look.",
     includes: [
-      "Bridal Choker",
+      "Choker Neckpiece",
       "Nath / Nose Ring",
       "Earrings / Jhumkas",
       "Maang Tikka / Matha Patti",
@@ -71,8 +71,8 @@ export const CATALOG_ITEMS: JewelleryItem[] = [
     buyPrice: 4900,
     rentable: true,
     rentPrice: 1300,
-    rentDuration: "3 days",
-    depositNote: "₹3,600 refundable deposit",
+    rentDuration: "per day",
+    depositNote: "₹3,600 refundable security deposit",
     badge: "Most Booked for Rent",
     featured: true,
     artwork: "bridal-kundan",

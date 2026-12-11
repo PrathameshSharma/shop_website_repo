@@ -12,13 +12,13 @@ const RENTAL_STEPS = [
   },
   {
     step: "02",
-    title: "Try & Match Your Outfit in Kapada Line",
-    text: "Bring your wedding saree or lehenga to our Wardha store for free colour matching and clasp sizing.",
+    title: "Try & Match Your Selected jewellery with Your Outfit in Store",
+    text: "Bring your wedding saree or lehenga to our Wardha store for free colour matching.",
   },
   {
     step: "03",
     title: "Reserve Dates with Refundable Deposit",
-    text: "Book your wedding or function dates in advance. Pickup 1 day prior, sanitized and packed securely.",
+    text: "Book your wedding or function dates in advance. Pickup on booking date packed securely.",
   },
 ];
 

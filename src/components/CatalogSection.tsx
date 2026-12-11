@@ -198,9 +198,9 @@ export function CatalogSection({
                       >
                         {item.rentable ? "Rent & Buy" : "Buy Only"}
                       </span>
-                      <span className="rounded-full bg-espresso/75 px-2.5 py-1 text-[10px] font-medium text-ivory backdrop-blur-xs">
+                      {/* <span className="rounded-full bg-espresso/75 px-2.5 py-1 text-[10px] font-medium text-ivory backdrop-blur-xs">
                         {item.code}
-                      </span>
+                      </span> */}
                     </div>
                   </div>
 
